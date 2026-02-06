@@ -1,4 +1,4 @@
-import { getAll, getRandom, addSalutation } from "./salutations.model.js";
+import { getAll, getRandom, addSalutation, getByLanguage } from "../models/salutations.model.js";
 
 // GET /api
 function welcome(req, res) {
@@ -51,4 +51,29 @@ function ajouter(req, res) {
   });
 }
 
-export { welcome, liste, hasard, ajouter };
+// GET /api/salutations/liste_pour_langue/:code_langue
+function liste_pour_langue(req, res) {
+  const code = req.params.code_langue;
+
+  // Validation du code de langue (seuls fr, en, es, de sont valides)
+  const codesValides = ["fr", "en", "es", "de"];
+  if (!codesValides.includes(code)) {
+    return res.status(400).json({
+      message: `Erreur, le code de langue ${code} n'est pas valide. Codes valides: fr, en, es, de`
+    });
+  }
+
+  // Récupérer les salutations pour ce code de langue
+  const salutations = getByLanguage(code);
+
+  // Si aucune salutation trouvée -> 404
+  if (salutations.length === 0) {
+    return res.status(404).json({
+      message: `Aucune salutation trouvée pour le code de langue ${code}`
+    });
+  }
+
+  res.json(salutations);
+}
+
+export { welcome, liste, hasard, ajouter, liste_pour_langue };

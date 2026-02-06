@@ -45,4 +45,9 @@ function addSalutation(newSalutation) {
   return newSalutation;
 }
 
-export { getAll, getRandom, addSalutation };
+// Retourne les salutations pour un code de langue donné
+function getByLanguage(codeLangue) {
+  return salutations.filter((s) => s.code_langue === codeLangue);
+}
+
+export { getAll, getRandom, addSalutation, getByLanguage };

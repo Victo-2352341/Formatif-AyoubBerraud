@@ -3,9 +3,13 @@ import morgan from "morgan";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import dotenv from "dotenv";
 
-import salutationsRouter from "./salutations.route.js";
-import { welcome } from "./salutations.controller.js";
+dotenv.config();
+
+import { welcome } from "./src/controllers/salutations.controller.js";
+import salutationsRouter from "./src/routes/salutations.route.js";
+import { connectAndQuery } from "./src/config/database.js";
 
 const app = express();
 const port = 3000;
@@ -28,6 +32,9 @@ app.use(
     stream: accessLogStream
   })
 );
+
+// Connexion à la base de données au démarrage
+connectAndQuery();
 
 // Routes
 app.get("/api", welcome);
