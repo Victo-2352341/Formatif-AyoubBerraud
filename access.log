@@ -1,0 +1,9 @@
+30/Jan/2026:16:03:12 +0000 => GET / 404 - 7.675 ms
+30/Jan/2026:16:17:09 +0000 => GET / 404 - 2.633 ms
+30/Jan/2026:16:17:27 +0000 => GET /api/salutations/liste 200 - 4.010 ms
+30/Jan/2026:16:19:24 +0000 => GET /api/salutations/hasard 200 - 1.074 ms
+30/Jan/2026:16:19:30 +0000 => GET /api/salutations/hasard 200 - 0.463 ms
+30/Jan/2026:16:19:33 +0000 => GET /api/salutations/hasard 200 - 0.448 ms
+30/Jan/2026:16:19:51 +0000 => GET /api/salutations/hasard?langue=fr 200 - 0.375 ms
+30/Jan/2026:16:20:07 +0000 => GET /api/salutations/hasard?langue=it 404 - 0.896 ms
+30/Jan/2026:16:20:26 +0000 => GET /api/salutations 404 - 1.596 ms
