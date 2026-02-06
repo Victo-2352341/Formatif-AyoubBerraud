@@ -19,7 +19,7 @@ function hasard(req, res) {
     return res.json(getRandom());
   }
 
-  // Si paramètre fourni -> hasard filtré
+  // Si paramètre fourni -> hasard filtré selon la langue 
   const salutation = getRandom(code);
 
   // Si code inexistant OU aucune salutation pour ce code -> 404 + message 
@@ -55,7 +55,7 @@ function ajouter(req, res) {
 function liste_pour_langue(req, res) {
   const code = req.params.code_langue;
 
-  // Validation du code de langue (seuls fr, en, es, de sont valides)
+  // Validation du code de langue 
   const codesValides = ["fr", "en", "es", "de"];
   if (!codesValides.includes(code)) {
     return res.status(400).json({
@@ -63,7 +63,7 @@ function liste_pour_langue(req, res) {
     });
   }
 
-  // Récupérer les salutations pour ce code de langue
+  // Récupérer les salutations pour ce code 
   const salutations = getByLanguage(code);
 
   // Si aucune salutation trouvée -> 404
